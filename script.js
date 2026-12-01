@@ -1,134 +1,78 @@
+function Sunset() {
+   var element = document.body;
+   element.classList.toggle("sunset");
+}
+class parallaxTiltEffect {
+  constructor({element, tiltEffect}) {
+    this.element = element;
+    if (!this.element) return;
+    
+    this.container = this.element.querySelector(".container");
+    if (!this.container) return;
 
-//Movie Examples, the java file could look something like this with some of its features for reference 
+    this.size = [300, 360];
+    [this.w, this.h] = this.size;
+    this.tiltEffect = tiltEffect;
+    this.mouseOnComponent = false;
 
-let movies = [
-    {
-        title: "Interstellar",
-        genre: "Sci-Fi",
-        watched: false,
-        rating: 0
-    },
-    {
-        title: "The Dark Knight",
-        genre: "Action",
-        watched: false,
-        rating: 0
-    },
-    {
-        title: "Titanic",
-        genre: "Drama",
-        watched: false,
-        rating: 0
-    },
-    {
-        title: "Toy Story",
-        genre: "Animation",
-        watched: false,
-        rating: 0
-    },
-    {
-        title: "Inception",
-        genre: "Sci-Fi",
-        watched: false,
-        rating: 0
+    this.handleMouseMove = this.handleMouseMove.bind(this);
+    this.handleMouseEnter = this.handleMouseEnter.bind(this);
+    this.handleMouseLeave = this.handleMouseLeave.bind(this);
+    this.defaultStates = this.defaultStates.bind(this);
+    this.setProperty = this.setProperty.bind(this);
+    this.init = this.init.bind(this);
+
+    this.init();
+  }
+
+  handleMouseMove(event) {
+    const {offsetX, offsetY} = event;
+    let X = 0, Y = 0;
+
+    if (this.tiltEffect === "normal") {
+      X = ((offsetX - (this.w/2)) / 3) / 3;
+      Y = (-(offsetY - (this.h/2)) / 3) / 3;
     }
-];
 
-function saveMovies() {
-    localStorage.setItem(
-        "movies",
-        JSON.stringify(movies)
-    );
+    this.setProperty('--rY', X.toFixed(2));
+    this.setProperty('--rX', Y.toFixed(2));
+  }
+
+  handleMouseEnter() {
+    this.mouseOnComponent = true;
+    this.container.classList.add("container--active");
+  }
+
+  handleMouseLeave() {
+    this.mouseOnComponent = false;
+    this.defaultStates();
+  }
+
+  defaultStates() {
+    this.container.classList.remove("container--active");
+    this.setProperty('--rY', 0);
+    this.setProperty('--rX', 0);
+  }
+
+  setProperty(p, v) {
+    return this.container.style.setProperty(p, v);
+  }
+
+  init() {
+    this.element.addEventListener('mousemove', this.handleMouseMove);
+    this.element.addEventListener('mouseenter', this.handleMouseEnter);
+    this.element.addEventListener('mouseleave', this.handleMouseLeave);
+  }
 }
 
-function loadMovies() {
-
-    const savedMovies =
-        JSON.parse(
-            localStorage.getItem("movies")
-        );
-
-    if (savedMovies) {
-        movies = savedMovies;
-    }
-}
-
-
-function markWatched(index) {
-
-    movies[index].watched = true;
-
-    saveMovies();
-
-    displayMovies();
-}
-
-function rateMovie(index, rating) {
-
-    movies[index].rating = rating;
-
-    saveMovies();
-
-    displayMovies();
-}
-
-function sortByRating() {
-
-    movies.sort(
-        (a, b) => b.rating - a.rating
-    );
-
-    displayMovies();
-}
-
-function displayMovies() {
-
-    const container =
-        document.getElementById(
-            "movieContainer"
-        );
-
-    container.innerHTML = "";
-
-    movies.forEach((movie, index) => {
-
-        container.innerHTML += `
-
-        <div class="movie-card">
-
-            <h2>${movie.title}</h2>
-
-            <p>${movie.genre}</p>
-
-            <p>
-                Status:
-                ${
-                    movie.watched
-                    ? "✅ Watched"
-                    : "🎬 Not Watched"
-                }
-            </p>
-
-            <p>
-                Rating:
-                ${movie.rating} ⭐
-            </p>
-
-            <button onclick="markWatched(${index})">
-                Mark Watched
-            </button>
-
-            <button onclick="rateMovie(${index},5)">
-                5 Stars
-            </button>
-
-        </div>
-
-        `;
+document.addEventListener("DOMContentLoaded", () => {
+  const wraps = document.querySelectorAll('.wrap');
+  wraps.forEach(wrapElement => {
+    new parallaxTiltEffect({
+      element: wrapElement,
+      tiltEffect: 'normal'
     });
-}
+  });
+});
 
 
-loadMovies();
-
-displayMovies();
