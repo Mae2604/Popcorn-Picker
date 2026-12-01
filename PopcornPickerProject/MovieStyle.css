@@ -1,0 +1,266 @@
+/*google font
+.sancreek-regular {
+  font-family: "Sancreek", serif;
+  font-weight: 400;
+  font-style: normal;
+}
+*/
+/*https://www.1001fonts.com/bungee-font.html*/
+@font-face {
+  font-family: Broadway; /* set name */
+  src: url(bungee.shade-regular.otf); /* url of the font */
+}
+/*https://css-tricks.com/css-raise-the-curtains-effect/*/
+:root {
+  --minh: 100vh;
+  --color1: white;
+  --curtain-stripe: repeating-linear-gradient(to right, #c30101 0px, #5c1010 45px, #c30101 90px);
+}
+
+body {
+    margin: 0;
+    padding: 0;
+    width: 100%;
+    font-family:"Broadway", serif;
+    color: #A26769;
+    background-color: #ECE2D0;
+    display: block;
+    border: none;
+    overflow-x: clip;
+}
+
+.tape-container {
+    position: relative;
+    width: 100%;
+    height: 50vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.curtain {
+    width: 100%;
+    min-height: 200vh;
+    transition: background-color 0.3s, color 0.3s;
+    background-image:
+        var(--curtain-stripe),
+        linear-gradient(to bottom, var(--color1), var(--color1));
+    background-size:
+        100% 110vh,
+        100% calc(120% - 100vh);
+    background-position: top left, bottom left;
+    background-repeat: no-repeat;
+}
+
+.darkmode .curtain {
+    --color1: #1A1423;
+}
+
+.invert {
+    width: 100%;
+    position: sticky;
+    top: 0;
+    z-index: 10;
+}
+
+.movie-tape {
+  width: 120%; 
+  padding: 18px 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 15px;
+  text-align: center;
+  color: #EFBF04;
+  font-weight: bold;
+  font-size: 50px;
+  letter-spacing: 20px;
+  text-transform: uppercase;
+  
+  transform: rotate(-2.5deg); 
+
+  background-color: #711324;
+  border-top: 5px dashed #EFBF04;
+  border-bottom: 5px dashed #EFBF04;
+  box-shadow: 0 4px 10px black;
+
+/*https://css-tricks.com/how-to-create-neon-text-with-css/*/
+  text-shadow:
+    0 0 5px #EFBF04,
+    0 0 12px #FFD600,
+    0 0 28px #FEDD56,
+    0 0 56px #FFE168;
+}
+
+/*font source: https://fonts.google.com/specimen/Bebas+Neue?query=old&preview.script=Latn*/
+@font-face {
+    font-family: BebasNeue;
+    src: url(BebasNeue-Regular.ttf);
+}
+body 
+{
+    font-family: BebasNeue;
+    color: #A26769;
+    background-color: #ECE2D0;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    border-style: none double none double;
+    border-width: 10px;
+    border-color: #D5B9B2;
+    
+}
+h1{
+    color:#6D2E46;
+    font-weight: 100;
+    font-size: xx-large;
+    text-shadow: #EACDC2;
+    text-decoration: overline;
+    
+}
+.darkmode h1{
+    color: #B75D69;
+}
+h3{
+    color: #B75D69;
+}
+logo{
+    display: flex;
+    justify-content: center;
+    flex-direction: row;
+    margin-right: 25%;
+}
+tape{
+    animation: rotate 5s linear infinite;
+    display: inline-flex;
+}
+@keyframes rotate {
+    0%{transform: rotate(0deg);}
+    50%{transform: rotate(180deg);}
+    100%{transform: rotate(360deg);}
+}
+
+.movie img
+{
+    width: 100px;
+    height: 200px;
+    object-fit: cover;
+}
+button{
+    width: 100px;
+    padding: 10px;
+    box-sizing: border-box;
+    background-color: #A26769;
+    flex: content;
+    text-align: center;
+    border-style:solid;
+    border-radius: 15px;
+}
+button:hover{
+    background-color: #774C60;
+    color: #EACDC2;
+}
+.darkmode button{
+    background-color: #B75D69;
+}
+/*dark mode: https://coolors.co/1a1423-372549-774c60-b75d69-eacdc2*/
+/*light mode: https://coolors.co/cebebe-ece2d0-d5b9b2-a26769-6d2e46*/
+nav {
+    position: fixed;
+    top: 260px;
+    right: 20px;
+    z-index: 25;
+    display: flex;
+    flex-wrap: nowrap;
+    align-items: center;
+    gap: 0;
+    margin: 0;
+}
+.movie{
+    text-align: center;
+    border-width: 5px;
+    border-style: dashed solid dashed solid;
+    width: 200px;
+    padding: 10px;
+    padding-left: 10px;
+    box-sizing: border-box;
+    background-color: white;
+}
+.movie:hover{
+    transform: scale(1.05);
+}
+.darkmode .movie{
+    background-color: #1A1423;
+    color:white;
+
+}
+.movietile {
+    border-style: double none double none;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: center;
+    flex-direction: row;
+    gap: 15px;
+    border-width: 10px;
+    width: auto;
+    padding: 10px;
+    box-sizing: border-box;
+    background-color: #1A1423;
+    border-color: aliceblue;
+}
+fit {
+    display: block;
+    margin-top: 90vh;
+    text-align: center;
+    padding-bottom: 10px;
+}
+.darkmode{
+    background-color: #1A1423;
+    color:#EACDC2;
+    border-color: #372549;
+}
+.darkmode tape{
+    filter: invert(100%);
+    
+}
+#moviegrid{
+    margin-top: 90vh;
+}
+/*https://www.geeksforgeeks.org/javascript/star-rating-using-html-css-and-javascript/*/
+
+.card-rating {
+    margin-bottom: 8px;
+}
+
+.card-rating .output {
+    margin: 4px 0 0;
+    font-size: 14px;
+}
+
+.star {
+    font-size: 26px;
+    cursor: pointer;
+    color: lightgray;
+    display: inline-block;
+}
+
+.one {
+    color: red;
+}
+
+.two {
+    color: orange;
+}
+
+.three {
+    color: lightcoral;
+}
+
+.four {
+    color: yellow;
+}
+
+.five {
+    color: gold;
+}
