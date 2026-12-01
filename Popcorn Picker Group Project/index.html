@@ -4,8 +4,43 @@
 	<meta charset = "utf-8">
 	<title>Popcorn Picker</title>
 	<link rel="stylesheet" href="style.css">
-</head>
-<body>
+	<link rel="preconnect" href="https://fonts.googleapis.com">
+	<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+	<link href="https://fonts.googleapis.com/css2?family=Sancreek&display=swap" rel="stylesheet">
+	</head>
+	<body>
+		<div class="curtain">
+		<div class="invert">
+		<nav>
+			<input type="text" id="movieTitle" placeholder="Movie title">
+			<button id="addButton">Add Movie</button>
+			
+			<select id="filter">
+				<option id="All">All</option>
+				<option id="Wish">Want to watch</option>
+				<option id="Watched">Watched</option>
+			</select>
+			<div id="movies"></div>
+			<button onclick="toggleMode()">Toggle Dark Mode</button>
+		</nav>
+		<div class="tape-container">
+			<header class="movie-tape">
+				<tape>
+				<img src="images/taperolll.png" alt="image of a tape" width="80px" height="80px">
+			</tape>
+			Popcorn Picker
+			</header>
 
-</body>
+		</div>
+		</div>	
+		<fit>
+			<h2>Movie List</h2>
+			<!-- source for tape.png https://www.clipsafari.com/clips/o4148-film-tape -->
+			<img src="images/tape.png" alt="image of a tape" width="250px" height="250px">
+			<div id="movielist"></div>
+		</fit>
+		</darkmode>
+
+		<script src="script.js"></script>
+	</body>
 </html>
