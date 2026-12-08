@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html>
+<head>
+	<meta charset = "utf-8">
+	<title>Popcorn Picker - Home</title>
+	<link rel="stylesheet" href="style.css">
+	<link rel="preload" href="splash.html" />
+</head>
+<body>
+	<style>
+		body																																						
+		{
+			transition: 0.3s;
+		}
+	</style>
+</head>
+<body>
+	<darkmode>
+	<nav class="navbar">
+		<input type="text" id="movieTitle" placeholder="Movie title">
+		<button id="addButton">Add Movie</button>
+		<div class="movieControls">
+			<select id="filter">
+				<option value="All" selected>All</option>
+				<option value="Want to Watch">Want to Watch</option>
+				<option value="Watched">Watched</option>
+			</select>
+		</div>	
+		<button onclick="toggleMode()">Dark Mode</button>
+		<Box></Box>
+		<a href="index.html">Home</a>
+		<a href="movielist.html">Movie List</a>
+		<a href="about.html">About</a>
+		<a href="profile.html">Profile</a>
+		<a href="Login.html">Login</a>
+	</nav>
+	<fit>
+	<logo>		
+		<tape>
+			<img src="images/taperolll.png" alt="image of a tape" width="150px" height="150px">
+		</tape>
+		<h1>Popcorn Picker</h1>
+		<h2>Movie Watchlist</h2>
+	</logo>
+	<!-- source for tape.png https://www.clipsafari.com/clips/o4148-film-tape -->
+	<div id="movielist"></div>
+	</div>
+	</fit>
+	</darkmode>
+	
+
+	<script src="script.js"></script>
+	<script src="omdb_api_movie.js"></script>
+</body>
+</html>

@@ -1,0 +1,139 @@
+/*Emily's*/
+/*W2SCHOOL*/
+/*https://www.youtube.com/watch?v=bVl5_UdcAy0*/
+@font-face {
+    font-family: BebasNeue;
+    src: url(BebasNeue-Regular.ttf);
+}
+:root {
+  --accent-color: #6D2E46;
+  --base-color: #FFFFFF;
+  --text-color: #2E2B41;
+  --input-color: #F3F0FF;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  font-family: BebasNeue, sans-serif;
+  font-size: 12pt;
+  color: var(--text-color);
+  text-align: center;
+}
+
+body {
+  min-height: 100vh;
+  background-color: #D5B9B2;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 32px 20px;
+}
+
+.wrapper {
+  background-color: var(--base-color);
+  width: min(440px, 100%);
+  min-height: 620px;
+  padding: 60px 44px;
+  border-radius: 16px;
+  border: 1px solid rgba(0, 0, 0, 0.06);
+  box-shadow: 0 20px 45px rgba(0, 0, 0, 0.12);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  align-items: center;
+}
+
+h1 {
+  font-size: 2.3rem;
+  font-weight: 800;
+  margin-bottom: 10px;
+}
+
+form {
+  width: 100%;
+  margin: 32px 0;
+  display: flex;
+  flex-direction: column;
+  gap: 24px; 
+}
+
+.field {
+  width: 100%;
+  display: flex;
+}
+
+form input {
+  width: 100%;
+  height: 54px;
+  padding: 1em 1.2em;
+  font: inherit;
+  border-radius: 10px;
+  border: 2px solid var(--input-color);
+  background-color: var(--input-color);
+  transition: 150ms ease;
+}
+
+form input:hover {
+  border-color: var(--accent-color);
+}
+
+form input:focus {
+  outline: none;
+  border-color: var(--text-color);
+  background-color: var(--base-color);
+}
+
+form input::placeholder {
+  color: var(--text-color);
+  opacity: 0.65;
+}
+
+form button {
+  margin-top: 16px; 
+  border: none;
+  border-radius: 1000px;
+  padding: 1em 3.5em;
+  background-color: var(--accent-color);
+  color: var(--base-color);
+  font: inherit;
+  font-weight: 600;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: 150ms ease;
+}
+
+form button:hover,
+form button:focus {
+  outline: none;
+  background-color: var(--text-color);
+}
+
+.wrapper > p:last-child {
+  margin-top: 20px;
+}
+
+a {
+  text-decoration: none;
+  color: blue
+  font-weight: 500;
+}
+
+a:hover {
+  text-decoration: underline;
+  
+}
+
+form div.incorrect input {
+  border-color: #f06272;
+}
+
+#error-message {
+  color: #f06272;
+  min-height: 20px;
+  font-size: 0.9rem;
+}
