@@ -1,3 +1,7 @@
+body {
+    background-color: black;
+    color: white;
+}
 /*Emily's*/
 @font-face {
   font-family: Broadway; /* set name */
@@ -9,8 +13,6 @@
   --color1: white;
   --curtain-stripe: repeating-linear-gradient(to right, #c30101 0px, #5c1010 45px, #c30101 90px);
 }
-
-
 
 .tape-container {
     position: relative;
@@ -86,9 +88,7 @@ body
     font-family: BebasNeue;
     color: #A26769;
     background-color: #ECE2D0;
-    display: flex;
-    justify-content: center;
-    align-items: center;
+    display: block;
     border-style: none double none double;
     border-width: 10px;
     border-color: #D5B9B2;
@@ -105,15 +105,69 @@ h1{
 .darkmode h1{
     color: #B75D69;
 }
-h3{
-    color: #B75D69;
+box{
+    width: 300px;
+    height:50px;
 }
-logo{
+
+h3 {
+    color: #A26769;
+    font-size: 20px;
+    text-align: center;
+}
+
+
+/* Popcorn Picker Logo */
+logo {
     display: flex;
     justify-content: center;
-    flex-direction: row;
-    margin-right: 25%;
+    align-items: center;
+    flex-direction: column;
+    text-align: center;
+    width: 100%;
+    margin: 35px auto;
+    gap: 10px;
 }
+
+/* Film Reel */
+logo img {
+    width: 120px;
+    height: 120px;
+    object-fit: contain;
+}
+
+/* Website Title */
+logo h1 {
+    color: #6D2E46;
+    font-size: 42px;
+    margin: 5px 0;
+    text-decoration: none;
+}
+
+/* Movie Watchlist Subtitle */
+logo h2 {
+    color: #A26769;
+    font-size: 25px;
+    margin: 0;
+}
+
+/* Spacing around the logo section */
+fit {
+    display: block;
+    text-align: center;
+    padding: 20px;
+    padding-bottom: 35px;
+}
+
+/* Space between logo and film strip */
+fit > img {
+    display: block;
+    margin: 20px auto;
+    width: 180px;
+    height: auto;
+    object-fit: contain;
+}
+
 /*https://www.w3schools.com/cssref/atrule_keyframes.php*/
 tape{
     animation: rotate 5s linear infinite;
@@ -153,40 +207,50 @@ button:hover{
 /*light mode: https://coolors.co/cebebe-ece2d0-d5b9b2-a26769-6d2e46*/
 nav{
     display: flex;
-    justify-content: left;
+    justify-content: center;
     flex-direction: row;
-    margin-left: 50%;
-}
-.movie{
-    text-align: center;
-    border-width: 5px;
-    border-style: dashed solid dashed solid;
-    width: 200px;
-    padding: 10px;
-    padding-left: 10px;
+    width: 100%;
+    margin: 0 auto;
     box-sizing: border-box;
-    background-color: white;
 }
-.movie:hover{
-    transform: scale(1.05);
+    
+.movie {
+    text-align: center;
+    border: 3px double #6D2E46;
+    border-radius: 15px;
+    width: 200px;
+    padding: 15px;
+    box-sizing: border-box;
+    background-color: #ECE2D0;
+    color: #6D2E46;
+    box-shadow: 0 5px 12px #6D2E4630;
+    transition: 0.3s;
 }
+    
+.movie:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 10px 20px #6D2E4660;
+}
+
 .darkmode .movie{
     background-color: #1A1423;
     color:white;
 
 }
-.movietile{
+.movietile {
     border-style: double none double none;
     display: flex;
     justify-content: center;
     align-items: center;
     flex-direction: row;
+    flex-wrap: wrap;
+    gap: 15px;
     border-width: 10px;
     width: auto;
-    padding: 10px;
+    padding: 25px;
     box-sizing: border-box;
-    background-color: #1A1423;
-    border-color: aliceblue;
+    background-color: #D5B9B2;
+    border-color: #6D2E46;
 }
 #movielist{
     display: flex;
@@ -198,7 +262,7 @@ fit{
     justify-content: center;
     flex-direction: column;
     text-align: center;
-    margin-top: 500px;
+    margin-top: 30px;
 
 }
 .darkmode{
@@ -209,4 +273,195 @@ fit{
 .darkmode tape{
     filter: invert(100%);
     
+}
+/* MOVIE POSTER SIZING */
+
+.movie img {
+    width: 150px;
+    height: 220px;
+    object-fit: cover;
+    border-radius: 8px;
+    display: block;
+    margin: 10px auto 15px;
+    box-shadow: 0 4px 10px #6D2E4640;
+}
+
+/* MOVIE WEBSITE BUTTONS */
+
+button {
+    background-color: #6D2E46;
+    color: #ECE2D0;
+    border: 2px solid #6D2E46;
+    border-radius: 12px;
+    padding: 12px 22px;
+    font-family: inherit;
+    font-size: 17px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+button:hover {
+    background-color: #A26769;
+    color: white;
+    transform: translateY(-2px);
+}
+
+/* MOVIE INPUT */
+input,
+select {
+    padding: 10px;
+    border: 2px solid #A26769;
+    border-radius: 8px;
+    font-family: inherit;
+    font-size: 16px;
+}
+
+/* DARK MODE - POPCORN PICKER */
+
+body.darkmode {
+    background-color: #241B27;
+    color: #ECE2D0;
+}
+
+/* Navigation */
+.darkmode .navbar {
+    background-color: #160F1A;
+}
+
+/* Movie section */
+.darkmode .movietile {
+    background-color: #37283A;
+    border-color: #A26769;
+}
+
+/* Movie cards */
+.darkmode .movie {
+    background-color: #483447;
+    color: #ECE2D0;
+    border-color: #A26769;
+}
+
+/* Movie titles */
+.darkmode h3 {
+    color: #D5B9B2;
+}
+
+/* Buttons */
+.darkmode button {
+    background-color: #A26769;
+    color: #ECE2D0;
+    border-color: #D5B9B2;
+}
+
+.darkmode button:hover {
+    background-color: #6D2E46;
+}
+
+/* Input fields */
+.darkmode input,
+.darkmode select {
+    background-color: #37283A;
+    color: #ECE2D0;
+    border-color: #A26769;
+}
+
+/* Navigation Bar */
+.navbar {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 28px;
+    padding: 16px;
+    background-color: #6D2E46;
+    margin: 0;
+}
+
+.navbar a {
+    color: #ECE2D0;
+    text-decoration: none;
+    font-size: 21px;
+    padding: 8px 14px;
+    transition: 0.3s;
+}
+
+.navbar a:hover {
+    background-color: #A26769;
+    border-radius: 8px;
+}
+/* Splash Page */
+.splash {
+    text-align: center;
+    width: 80%;
+    max-width: 800px;
+    margin: 60px auto;
+    padding: 40px;
+    background-color: #D5B9B2;
+    border: 5px double #6D2E46;
+    border-radius: 15px;
+}
+
+.splashContent {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 15px;
+}
+
+.heroImage {
+    width: 150px;
+    height: 150px;
+    object-fit: contain;
+}
+
+.splash h1 {
+    font-size: 42px;
+    text-decoration: none;
+}
+
+.splash h2 {
+    color: #774C60;
+}
+
+.tagline {
+    letter-spacing: 4px;
+    font-weight: bold;
+}
+
+.startButton {
+    background-color: #6D2E46;
+    color: #ECE2D0;
+    padding: 14px 25px;
+    border-radius: 12px;
+    text-decoration: none;
+    font-size: 20px;
+}
+
+.startButton:hover {
+    background-color: #A26769;
+    color: white;
+}
+
+/* About Page */
+.about {
+    width: 85%;
+    max-width: 900px;
+    margin: 40px auto;
+    padding: 30px;
+    text-align: center;
+    line-height: 1.6;
+}
+
+.about h1 {
+    text-align: center;
+    margin-bottom: 30px;
+}
+
+.about h2 {
+    color: #A26769;
+    margin-top: 25px;
+}
+
+.about ul {
+    display: inline-block;
+    text-align: left;
 }

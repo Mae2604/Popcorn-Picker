@@ -1,3 +1,4 @@
+
 //Patrick's
 function toggleMode()
 {
@@ -5,22 +6,34 @@ function toggleMode()
 }
 document.getElementById("addButton").onclick = function()
 {
-    let title = document.getElementById("movieTitle").value;
+    let title = document.getElementById("movielist").value;
     if (title == "") return;
 
-    document.getElementsByClassName("movietile")[0].innerHTML +=
-        "<div class='movie'><h3>" + title + "</h3><p>Want to Watch</p><button>Watched</button></div>";
+//Jose's
+//Add movie to the existing movie array
+All.push({
+    title: title,
+    img: "images/tape.png",
+    watched: false
+});
 
-    document.getElementById("movieTitle").value = "";
+//Jose's
+//Save movies after adding one
+saveMovies();
+
+//Refresh movie list
+show(All);
+
+    document.getElementById("movielist").value = "";
 };
 //Margaryta's
+//all initilized
+let All = [];
+window.onload = async function(){
+    await randomMovie();
+}
+
 //https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array/filter
-const All = [{title: "Jaws" , img: "images/jaws.jpg", watched: false},
-    {title: "Toy Story 3" ,img: "images/toystory.jpg", watched: false},
-    {title: "The Godfather" ,img: "images/godfather.jpg", watched: false},
-    {title: "Back to the Future" ,img: "images/backtothefuture.jpg", watched: false},
-    {title: "The Shawshank Redemption" ,img: "images/shawshank.jpg", watched: false}
-];
 //determines if movie is watched or not
 function watched(n){
     if(n === true){
@@ -45,18 +58,21 @@ function show(movies){
             <h3>${movie.title}</h3>
             <p>${movie.watched ? "Watched": "Want to watch"}</p>
             <div class="card-rating">
-					<span onclick="rateMovie(this, 1)" class="star">&#9733;</span>
-					<span onclick="rateMovie(this, 2)" class="star">&#9733;</span>
-					<span onclick="rateMovie(this, 3)" class="star">&#9733;</span>
-					<span onclick="rateMovie(this, 4)" class="star">&#9733;</span>
-					<span onclick="rateMovie(this, 5)" class="star">&#9733;</span>
-					<p class="output">Rating is: 0/5</p>
-				</div>
+                    <span onclick="rateMovie(this, 1)" class="star">&#9733;</span>
+                    <span onclick="rateMovie(this, 2)" class="star">&#9733;</span>
+                    <span onclick="rateMovie(this, 3)" class="star">&#9733;</span>
+                    <span onclick="rateMovie(this, 4)" class="star">&#9733;</span>
+                    <span onclick="rateMovie(this, 5)" class="star">&#9733;</span>
+                    <p class="output">Rating is: 0/5</p>
+                </div>
             <button onclick= "markwatched('${movie.title}')">
                 ${movie.watched ? "Watched" :"Want to watch"}
             </button>
         </div>`;
     movielist.appendChild(movieTile);
+    //Patrick's
+    //Shows the saved star rating on this card
+    restoreRating(movieTile, movie);
 
     });
 }
@@ -64,6 +80,9 @@ function show(movies){
 function markwatched(title){
     const watch = All.find(movie => movie.title === title);
     watch.watched = !watch.watched;
+    //Patrick's
+    //save the new watched status to the account
+    saveMovies();
     filter();
 }
 //filter for all, watched and wish to watch shortly as wish
@@ -78,7 +97,12 @@ function filter(){
     else if(filter.value === "Wish"){
         return show(All.filter(movie => movie.watched === false));
     }
+    //Patrick's: the option value in index.html is "Want to Watch", not "Wish"
+    else if(filter.value === "Want to Watch"){
+        return show(All.filter(movie => movie.watched === false));
+    }
 }
+
 //changes if filter drop down changes by default all options are shown
 document.getElementById("filter").addEventListener("change", filter);
 show(All);
@@ -107,4 +131,53 @@ function rateMovie(clickedStar, n) {
         if (output) {
             output.innerText = "Rating is: " + n + "/5";
         }
+
+        //Patrick's: save the rating to the account
+        saveRating(clickedStar, n);
     }
+
+//Patrick's
+//Saves each movie's watched status and star rating to the logged in account.
+//There is no server, so everything is kept in the browser's localStorage.
+//https://developer.mozilla.org/en-US/docs/Web/API/Window/localStorage
+//https://www.w3schools.com/js/js_json_stringify.asp
+function currentUser(){
+    let user = localStorage.getItem("currentUser");
+    if (user == null || user == "") {
+        user = "guest";
+    }
+    return user;
+}
+
+function saveMovies(){
+    let keep = All.filter(movie => movie.added === true || movie.watched === true || movie.rating > 0);
+    localStorage.setItem("movies_" + currentUser(), JSON.stringify(keep));
+}
+
+function loadMovies(){
+    let saved = localStorage.getItem("movies_" + currentUser());
+    if (saved == null) {
+        return [];
+    }
+    return JSON.parse(saved);
+}
+
+function saveRating(clickedStar, n){
+    let card = clickedStar.closest(".movie");
+    let title = card.getElementsByTagName("h3")[0].innerText;
+    let movie = All.find(movie => movie.title === title);
+    if (movie && movie.rating !== n) {
+        movie.rating = n;
+        saveMovies();
+    }
+}
+
+function restoreRating(movieTile, movie){
+    if (movie.rating > 0) {
+        let stars = movieTile.getElementsByClassName("star");
+        rateMovie(stars[movie.rating - 1], movie.rating);
+    }
+}
+
+All = loadMovies();
+show(All);
