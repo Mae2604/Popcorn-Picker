@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html>
+<head>
+	<meta charset = "utf-8">
+	<title>Popcorn Picker - Home</title>
+	<link rel="stylesheet" href="style.css">
+	<link rel="preload" href="splash.html" />
+</head>
+<body>
+	<style>
+		body																																						
+		{
+			transition: 0.3s;
+		}
+	</style>
+</head>
+<body>
+	<darkmode>
+	<nav class="navbar">
+		<button onclick="toggleMode()">Dark Mode</button>
+		<Box></Box>
+        <a href="index.html">Home</a>
+		<a href="movielist.html">Movie List</a>
+		<a href="about.html">About</a>
+		
+	</nav>
+	<fit>
+    <h1>Profile page</h1>
+	<logo>		
+		<tape>
+			<img src="images/taperolll.png" alt="image of a tape" width="150px" height="150px">
+		</tape>
+		<h2>Welcome back!</h2>
+	</logo>
+	<h3>-your current saved movies-</h3>
+    <button onclick="loadMovies()">saved movies</button>
+    <div id="moviesave"></div>
+	</div>
+	</fit>
+	</darkmode>
+	
+
+	<script src="script.js" defer></script>
+	<script src="omdb_api_movie.js" defer></script>
+    <script>
+        
+    </script>
+</body>
+</html>

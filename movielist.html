@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html>
+<head>
+	<meta charset = "utf-8">
+	<title>Popcorn Picker - Home</title>
+	<link rel="stylesheet" href="style.css">
+</head>
+<body>
+	<style>
+		body																																						
+		{
+			transition: 0.3s;
+		}
+	</style>
+</head>
+<body>
+	<darkmode>
+	<nav class="navbar">
+		<input type="text" id="movieTitle" placeholder="Movie title">
+		<button id="addButton">Add Movie</button>
+		<div class="movieControls">
+			<select id="filter">
+				<option value="All">All</option>
+				<option value="Want to Watch">Want to Watch</option>
+				<option value="Watched">Watched</option>
+			</select>
+			<button onclick="toggleMode()">Dark Mode</button>
+		</div>	
+		<Box></Box>
+		<a href="index.html">Home</a>
+		<a href="about.html">About</a>
+		<a href="profile.html">Profile</a>
+	</nav>
+	<fit>
+		<div id="movielist"></div>
+	</fit>
+	<div id="movielist"></div>
+	<script src="script.js"></script>
+	<script src="omdb_api_movie.js"></script>
+</body>
+</html>
