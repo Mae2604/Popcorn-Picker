@@ -1,8 +1,12 @@
+//Margaryta's bucket list
+let bucket = [];
 // Jose's API
 // Uses the OMDb API to search for real movie data
 //documentation
 //https://www.omdbapi.com/
-document.getElementById("addButton").onclick = async function()
+//document.getElementById("addButton").onclick = async function()
+//Patrick's: only if page has the button
+if (document.getElementById("addButton")) document.getElementById("addButton").onclick = async function()
 {
     // Get movie title from search bar
     let title = document.getElementById("movieTitle").value;
@@ -26,6 +30,8 @@ document.getElementById("addButton").onclick = async function()
                 img: data.Poster,
                 watched: false
             });
+            //Patrick's: mark as added so it saves
+            All[All.length - 1].added = true;
 
             //Save movies after being added
             saveMovies();
@@ -51,16 +57,17 @@ document.getElementById("addButton").onclick = async function()
 //selects a word from the list, the words are selected to be one of most popular
 //https://www.guinnessworldrecords.com/world-records/764414-most-commonly-used-movie-title
 //https://www.reddit.com/r/dataisbeautiful/comments/8fmrlq/most_common_words_used_in_movie_titlesoc/
+
 function randomCommomWord(){
-    const word = ["action","horror","love","hero","magic","broken","new","mystery","mother","night","day","rain","two","the","behind","lost","star","world","in"];
+    const word = ["action","horror","hero","magic","broken","new","mystery","mother","night","day","rain","two","the","behind","lost","star","world","in"];
     return word[Math.floor(Math.random() *word.length)];
 }
 //function that looks for 5 random movies off the random word chosen by random common word function 
-async function randomMovie(length){
+async function randomMovie(length, type){
     const fiveMovies = Array.from({length: length}, async () =>{
         try{
             //each time api fetches a new movie/series information based off the new ramdomdly selected word from the randomCommonWord function
-            const res = await fetch(`https://www.omdbapi.com/?s=${randomCommomWord()}&type=movie&apikey=874092f4`);
+            const res = await fetch(`https://www.omdbapi.com/?s=${randomCommomWord()}&type=${type}&apikey=874092f4`);
             const info = await res.json();
             //if there is a response found
             if(info.Response === "True"){
@@ -92,7 +99,7 @@ async function randomMovie(length){
 async function randomMovieBucket(length){
     const fiveMovies = Array.from({length: length}, async () =>{
         try{
-            //each time api fetches a new movie/series information based off the new ramdomdly selected word from the randomCommonWord function
+            //each time api fetches a new movie information based off the new ramdomdly selected word from the randomCommonWord function
             const res = await fetch(`https://www.omdbapi.com/?s=${randomCommomWord()}&type=movie&apikey=874092f4`);
             const info = await res.json();
             //if there is a response found
@@ -114,9 +121,9 @@ async function randomMovieBucket(length){
         }
     });
     const fivegen = await Promise.all(fiveMovies);
-    All.push(...fivegen.filter(movie => movie != null));
+    bucket.push(...fivegen.filter(movie => movie != null));
     saveMovies();
-    showBucket(All);
+    showBucket(bucket);
 }
 //Margaryta's
 //The bucket that upon being clicked, shakes and generates one random movie recommendation
@@ -125,5 +132,5 @@ async function ranBucket(){
     bucket.classList.remove("shake");
     void bucket.offsetWidth;
     bucket.classList.add("shake");
-    await randomMovieBucket();
+    await randomMovieBucket(1);
 }

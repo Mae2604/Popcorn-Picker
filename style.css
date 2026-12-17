@@ -494,3 +494,25 @@ body.darkmode {
     display: inline-block;
     text-align: left;
 }
+
+/*Patrick's: profile*/
+#profileStats {
+    width: 300px;
+    margin: 20px auto;
+    padding: 15px;
+    border: 3px double #6D2E46;
+    border-radius: 12px;
+    background-color: #D5B9B2;
+    color: #6D2E46;
+    font-size: 20px;
+}
+.darkmode #profileStats {
+    background-color: #37283A;
+    color: #ECE2D0;
+}
+#moviesave {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    margin-top: 20px;
+}
